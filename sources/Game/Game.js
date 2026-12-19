@@ -8,6 +8,7 @@ import { ResourcesLoader } from './ResourcesLoader.js'
 import { Ticker } from './Ticker.js'
 import { Time } from './Time.js'
 import { Player } from './Player.js'
+import { HumanCharacter } from './HumanCharacter.js'
 import { View } from './View.js'
 import { Viewport } from './Viewport.js'
 import { World } from './World/World.js'
@@ -188,6 +189,7 @@ export class Game
         this.physicalVehicle = new PhysicsVehicle()
         this.zones = new Zones()
         this.player = new Player()
+        this.humanCharacter = new HumanCharacter()
         this.closingManager = new ClosingManager()
         this.interactivePoints = new InteractivePoints()
         this.konamiCode = new KonamiCode()
