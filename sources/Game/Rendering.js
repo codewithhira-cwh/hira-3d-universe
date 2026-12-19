@@ -37,11 +37,15 @@ export class Rendering
 
     async setRenderer()
     {
+        // Mobile browsers have inconsistent WebGPU support. Use the WebGL
+        // backend on touch-first devices for broader compatibility.
+        const isMobile = this.game.quality.level > 0
+
         this.renderer = new THREE.WebGPURenderer({
             canvas: this.game.canvasElement,
             powerPreference: 'high-performance',
-            forceWebGL: false,
-            antialias: this.game.viewport.pixelRatio < 2
+            forceWebGL: isMobile,
+            antialias: !isMobile && this.game.viewport.pixelRatio < 2
         })
         this.renderer.setSize(this.game.viewport.width, this.game.viewport.height)
         this.renderer.setPixelRatio(this.game.viewport.pixelRatio)
