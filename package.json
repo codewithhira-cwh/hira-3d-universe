@@ -9,9 +9,9 @@
     "preview": "vite preview",
     "compress": "node scripts/compress.js static/"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": "Hiralal Kumar (NEXUS HIRA)",
+  "license": "MIT",
+  "description": "An independent, customized interactive 3D universe maintained by NEXUS HIRA.",
   "dependencies": {
     "@dimforge/rapier3d": "^0.19.3",
     "@gltf-transform/cli": "^4.1.0",
@@ -45,5 +45,10 @@
     "vite-plugin-restart": {
       "vite": "$vite"
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codewithhira-cwh/hira-3d-universe.git"
+  },
+  "homepage": "https://github.com/codewithhira-cwh/hira-3d-universe#readme"
 }
