@@ -81,6 +81,15 @@ export class HumanCharacter
         this.moveDirection = new THREE.Vector3()
         this.walkTime = 0
         this.speed = 4.2
+        this.verticalVelocity = 0
+        this.isGrounded = true
+        this.isSprinting = false
+        this.isCrouching = false
+        this.cameraYaw = this.game.view.spherical.theta
+        this.cameraPitch = this.game.view.spherical.phi
+        this.touchMove = { x: 0, y: 0 }
+        this.lookPointer = null
+        this.setMobileControls()
 
         this.game.inputs.addActions([
             { name: 'humanForward', categories: ['wandering'], keys: ['Keyboard.KeyW', 'Keyboard.ArrowUp'] },
@@ -89,7 +98,7 @@ export class HumanCharacter
             { name: 'humanRight', categories: ['wandering'], keys: ['Keyboard.KeyD', 'Keyboard.ArrowRight'] },
         ])
 
-        this.game.ticker.events.on('tick', () => this.update())
+        this.game.ticker.events.on('tick', () => this.update(), 8)
     }
 
     update()
@@ -116,4 +125,164 @@ export class HumanCharacter
         this.rightArm.rotation.x = stride * 0.65
         this.group.position.y = moving ? Math.abs(Math.sin(this.walkTime * 2)) * 0.035 : 0
     }
-}
+}    setMobileControls()
+    {
+        const hud = document.createElement('div')
+        hud.className = 'nexus-hira-hud'
+        hud.style.cssText = 'position:absolute;inset:0;z-index:30;pointer-events:none;display:none;touch-action:none;font-family:Arial,sans-serif;'
+        this.game.domElement.appendChild(hud)
+        this.hud = hud
+
+        const joystick = document.createElement('div')
+        joystick.style.cssText = 'position:absolute;left:22px;bottom:28px;width:132px;height:132px;border:2px solid #ffffff88;border-radius:50%;background:#11182755;pointer-events:auto;touch-action:none;'
+        const knob = document.createElement('div')
+        knob.style.cssText = 'position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#8b5cf6dd;border:2px solid #fff;box-shadow:0 0 18px #8b5cf6;'
+        joystick.appendChild(knob)
+        hud.appendChild(joystick)
+        this.joystick = joystick
+        this.joystickKnob = knob
+
+        const addButton = (label, right, bottom, callback) =>
+        {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.textContent = label
+            button.style.cssText = `position:absolute;right:${right};bottom:${bottom};width:64px;height:64px;border-radius:50%;border:1px solid #ffffffaa;background:#171326cc;color:white;font-weight:700;font-size:12px;pointer-events:auto;touch-action:none;`
+            button.addEventListener('pointerdown', (event) => { event.preventDefault(); button.setPointerCapture(event.pointerId); callback(true) })
+            const release = (event) => { event.preventDefault(); callback(false) }
+            button.addEventListener('pointerup', release)
+            button.addEventListener('pointercancel', release)
+            hud.appendChild(button)
+            return button
+        }
+
+        addButton('JUMP', '26px', '112px', (active) => { if(active) this.jump() })
+        addButton('RUN', '98px', '42px', (active) => { this.isSprinting = active })
+        addButton('CROUCH', '98px', '114px', (active) => { this.isCrouching = active })
+
+        this.joystick.addEventListener('pointerdown', (event) =>
+        {
+            event.preventDefault()
+            this.joystick.setPointerCapture(event.pointerId)
+            this.updateJoystick(event)
+        })
+        this.joystick.addEventListener('pointermove', (event) =>
+        {
+            if(event.buttons) this.updateJoystick(event)
+        })
+        const resetJoystick = () =>
+        {
+            this.touchMove.x = 0
+            this.touchMove.y = 0
+            this.joystickKnob.style.transform = 'translate(0px, 0px)'
+        }
+        this.joystick.addEventListener('pointerup', resetJoystick)
+        this.joystick.addEventListener('pointercancel', resetJoystick)
+
+        hud.addEventListener('pointerdown', (event) =>
+        {
+            if(event.target.closest('button') || event.target === joystick || joystick.contains(event.target)) return
+            if(event.clientX < window.innerWidth * 0.42) return
+            this.lookPointer = { id: event.pointerId, x: event.clientX, y: event.clientY }
+            hud.setPointerCapture?.(event.pointerId)
+        })
+        hud.addEventListener('pointermove', (event) =>
+        {
+            if(!this.lookPointer || this.lookPointer.id !== event.pointerId) return
+            const dx = event.clientX - this.lookPointer.x
+            const dy = event.clientY - this.lookPointer.y
+            this.lookPointer.x = event.clientX
+            this.lookPointer.y = event.clientY
+            this.cameraYaw -= dx * 0.006
+            this.cameraPitch = THREE.MathUtils.clamp(this.cameraPitch + dy * 0.004, 0.45, 1.35)
+            this.game.view.spherical.theta = this.cameraYaw
+            this.game.view.spherical.phi = this.cameraPitch
+        })
+        const endLook = (event) =>
+        {
+            if(this.lookPointer?.id === event.pointerId) this.lookPointer = null
+        }
+        hud.addEventListener('pointerup', endLook)
+        hud.addEventListener('pointercancel', endLook)
+
+        const updateMode = () =>
+        {
+            const touchMode = this.game.inputs.mode === 3
+            hud.style.display = touchMode ? 'block' : 'none'
+        }
+        this.game.inputs.events.on('modeChange', updateMode)
+        updateMode()
+    }
+
+    updateJoystick(event)
+    {
+        const rect = this.joystick.getBoundingClientRect()
+        const dx = event.clientX - (rect.left + rect.width / 2)
+        const dy = event.clientY - (rect.top + rect.height / 2)
+        const length = Math.hypot(dx, dy)
+        const radius = 42
+        const scale = length > radius ? radius / length : 1
+        const x = dx * scale
+        const y = dy * scale
+        this.touchMove.x = x / radius
+        this.touchMove.y = -y / radius
+        this.joystickKnob.style.transform = `translate(${x}px, ${y}px)`
+    }
+
+    jump()
+    {
+        if(!this.isGrounded) return
+        this.verticalVelocity = 6.2
+        this.isGrounded = false
+    }
+
+    update()
+    {
+        const actions = this.game.inputs.actions
+        const keyForward = Number(actions.get('humanForward')?.active || 0) - Number(actions.get('humanBackward')?.active || 0)
+        const keySide = Number(actions.get('humanRight')?.active || 0) - Number(actions.get('humanLeft')?.active || 0)
+        const forward = keyForward || this.touchMove.y
+        const sideways = keySide || this.touchMove.x
+        const moving = Math.abs(forward) + Math.abs(sideways) > 0.08
+        const delta = Math.min(this.game.ticker.deltaScaled, 0.05)
+
+        // Movement is relative to the third-person camera direction.
+        const yaw = this.game.view.spherical.theta
+        const forwardVector = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw))
+        const rightVector = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw))
+        this.moveDirection.copy(forwardVector).multiplyScalar(forward)
+            .addScaledVector(rightVector, sideways)
+
+        if(this.moveDirection.lengthSq() > 1) this.moveDirection.normalize()
+        if(moving)
+        {
+            const speed = this.isCrouching ? 1.6 : (this.isSprinting ? 7 : this.speed)
+            this.group.position.addScaledVector(this.moveDirection, speed * delta)
+            this.group.rotation.y = Math.atan2(this.moveDirection.x, this.moveDirection.z)
+            this.walkTime += delta * (this.isSprinting ? 13 : 9)
+        }
+
+        this.verticalVelocity -= 17 * delta
+        this.group.position.y += this.verticalVelocity * delta
+        if(this.group.position.y <= 0)
+        {
+            this.group.position.y = 0
+            this.verticalVelocity = 0
+            this.isGrounded = true
+        }
+
+        const stride = moving ? Math.sin(this.walkTime) * (this.isCrouching ? 0.18 : 0.48) : 0
+        this.leftLeg.rotation.x = stride
+        this.rightLeg.rotation.x = -stride
+        this.leftArm.rotation.x = -stride * 0.65
+        this.rightArm.rotation.x = stride * 0.65
+        this.group.scale.y = this.isCrouching ? 0.78 : 1
+        if(this.isGrounded)
+            this.group.position.y += moving ? Math.abs(Math.sin(this.walkTime * 2)) * 0.025 : 0
+
+        // Reuse the existing camera rig and make it follow HIRA, without altering vehicle physics.
+        const focus = this.game.view.focusPoint
+        focus.trackedPosition.set(this.group.position.x, 0.9, this.group.position.z)
+        focus.isTracking = true
+        focus.magnet.active = false
+    }
