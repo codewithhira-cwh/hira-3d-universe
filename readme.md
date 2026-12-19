@@ -1,5 +1,13 @@
 # CODEWITHHIRA 3D Universe
 
+An interactive 3D developer universe by **Hiralal Kumar (HIRA)**.
+
+- Brand: CODEWITHHIRA
+- GitHub: https://github.com/codewithhira-cwh
+- Website: https://codehira-ai.vercel.app
+- Contact: codewithhira2@gmail.com
+
+
 ![image info](./static/social/share-image.png)
 
 ## Setup
