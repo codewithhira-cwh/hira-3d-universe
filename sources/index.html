@@ -123,7 +123,7 @@
                     </button>
 
                     <!-- Controls -->
-                    <button class="js-navigation-item item" data-name="controls">
+                    <button class="js-navigation-item item" data-name="controls" title="How to Play" aria-label="How to Play">
                         <div class="button-inner">
                             <div class="icon-container">
                                 <img src="ui/controls/gamepad.svg" loading="lazy">
@@ -304,6 +304,10 @@
                         <!-- Controls -->
                         <div class="js-content content controls-content">
                             <div class="content-inner">
+                                <section class="how-to-play-intro">
+                                    <h2>HOW TO PLAY</h2>
+                                    <p>Explore the NEXUS HIRA world, drive around, discover places and interact with objects. Choose your device below to see the controls.</p>
+                                </section>
                                 <div class="js-tabs tabs">
                                     <div class="js-tabs-navigation tabs-navigation">
                                         <button class="js-tabs-navigation-item tab" data-tabs-name="mouse-keyboard">
@@ -394,16 +398,24 @@
                                                 <table>
                                                     <tbody>
                                                         <tr>
-                                                            <td><span class="key">One finger</span></td>
-                                                            <td>Move the car</td>
+                                                            <td><span class="key">Touch + drag</span></td>
+                                                            <td>Drive and steer. Drag farther from the start point to accelerate.</td>
                                                         </tr>
                                                         <tr>
-                                                            <td><span class="key">Two fingers</span></td>
-                                                            <td>Move camera / zoom</td>
+                                                            <td><span class="key">Drag behind</span></td>
+                                                            <td>Reverse the car.</td>
                                                         </tr>
                                                         <tr>
-                                                            <td><span class="key">Tap (on the car)</span></td>
-                                                            <td>Jump</td>
+                                                            <td><span class="key">Quick tap near car</span></td>
+                                                            <td>Jump.</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Two-finger pinch</span></td>
+                                                            <td>Zoom the view.</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Menu button</span></td>
+                                                            <td>Open How to Play, settings and other sections.</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
