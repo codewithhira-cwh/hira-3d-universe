@@ -85,7 +85,7 @@ export class Title
             }
 
             
-            document.title = 'CODEWITHHIRA' + title.join('')
+            document.title = 'NEXUS HIRA' + title.join('')
         }
     }
 }
