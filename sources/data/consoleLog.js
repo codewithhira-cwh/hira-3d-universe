@@ -16,13 +16,13 @@ const text = `
 ╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝      ╚═════╝ ╚══════╝╚═╝ ╚═════╝ 
 
 ╔═ Intro ═══════════════╗
-║ Welcome to the CODEWITHHIRA 3D Universe!
+║ Welcome to the NEXUS HIRA 3D Universe!
 ║ Built for technology, creativity and interactive experiences.
 ╚═══════════════════════╝
 
-╔═ CODEWITHHIRA ══════════╗
+╔═ NEXUS HIRA ══════════╗
 ║ Founder        ⇒ Hiralal Kumar
-║ Brand          ⇒ CODEWITHHIRA
+║ Brand          ⇒ NEXUS HIRA
 ║ Email          ⇒ codewithhira2@gmail.com
 ║ GitHub         ⇒ https://github.com/codewithhira-cwh
 ║ Website        ⇒ https://codehira-ai.vercel.app
@@ -35,7 +35,7 @@ const text = `
 ╚═══════════════════════╝
 
 ╔═ Three.js ════════════╗
-║ Three.js powers the CODEWITHHIRA 3D Universe (release: ${THREE.REVISION})
+║ Three.js powers the NEXUS HIRA 3D Universe (release: ${THREE.REVISION})
 ║ https://threejs.org/
 ║ It was created by mr.doob (https://x.com/mrdoob, https://github.com/mrdoob),
 ║ followed by hundreds of awesome developers,
@@ -50,7 +50,7 @@ const text = `
 ╚═══════════════════════╝
 
 ╔═ Devlogs ═════════════╗
-║ Development updates and project demos will be published by CODEWITHHIRA.
+║ Development updates and project demos will be published by NEXUS HIRA.
 ║ Follow the official GitHub for project updates.
 ║ https://github.com/codewithhira-cwh
 ╚═══════════════════════╝
