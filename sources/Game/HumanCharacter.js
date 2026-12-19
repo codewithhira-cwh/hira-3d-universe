@@ -207,7 +207,7 @@ export class HumanCharacter
 
         const updateMode = () =>
         {
-            const touchMode = this.game.inputs.mode === 3
+            const touchMode = this.game.inputs.mode === 3 || (navigator.maxTouchPoints > 0) || ('ontouchstart' in window)
             hud.style.display = touchMode ? 'block' : 'none'
         }
         this.game.inputs.events.on('modeChange', updateMode)
