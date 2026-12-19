@@ -1,8 +1,8 @@
-# CODEWITHHIRA 3D Universe
+# NEXUS HIRA 3D Universe
 
 An interactive 3D developer universe by **Hiralal Kumar (HIRA)**.
 
-- Brand: CODEWITHHIRA
+- Brand: NEXUS HIRA
 - GitHub: https://github.com/codewithhira-cwh
 - Website: https://codehira-ai.vercel.app
 - Contact: codewithhira2@gmail.com
