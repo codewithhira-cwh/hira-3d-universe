@@ -10,6 +10,15 @@ An interactive 3D developer universe by **Hiralal Kumar (HIRA)**.
 
 ![image info](./static/social/share-image.png)
 
+## Project ownership and attribution
+
+- **Project name:** NEXUS HIRA 3D Universe
+- **Maintainer:** Hiralal Kumar (HIRA)
+- **Maintained under:** CODEWITHHIRA
+- **Repository:** https://github.com/codewithhira-cwh/hira-3d-universe
+
+NEXUS HIRA is the name and branding of this customized project, maintained by Hiralal Kumar (HIRA). Original contributors and upstream work remain credited in the Git commit history; this project does not claim authorship of their original contributions.
+
 ## Setup
 
 Create `.env` file based on `.env.example`
