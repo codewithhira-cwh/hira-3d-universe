@@ -81,6 +81,11 @@ export class World
         }
         else if(step === 2)
         {
+            // Whispers uses WebGPU storage buffers that are unreliable on the mobile WebGL backend.
+            // It is an optional effect, so skip it on mobile to keep gameplay available.
+            if(this.game.rendering.isMobile)
+                return
+
             this.whispers = new Whispers()
         }
     }
