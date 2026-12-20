@@ -86,10 +86,12 @@ export class ResourcesLoader
             }
 
             // Error
-            const error = (_file) =>
+            const error = (_file, _error) =>
             {
-                console.log(`Resources > Couldn't load file ${_file[1]}`)
-                reject(_file[1])
+                const detail = _error?.message || _error?.type || 'Network, decoding, or GPU resource error'
+                const message = `Failed to load resource: ${_file[1]} (${detail})`
+                console.error(`Resources > ${message}`)
+                reject(new Error(message))
             }
 
             // Each file
