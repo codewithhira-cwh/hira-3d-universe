@@ -37,22 +37,22 @@ export class Rendering
 
     async setRenderer()
     {
-        // Mobile browsers have inconsistent WebGPU support. Use the WebGL
-        // backend on touch-first devices for broader compatibility.
-        const isMobile = this.game.quality.level > 0
+        // Mobile devices use a lightweight WebGL path to avoid expensive
+        // post-processing and high-DPI render targets.
+        this.isMobile = this.game.quality.level > 0
 
         this.renderer = new THREE.WebGPURenderer({
             canvas: this.game.canvasElement,
             powerPreference: 'high-performance',
-            forceWebGL: isMobile,
-            antialias: !isMobile && this.game.viewport.pixelRatio < 2
+            forceWebGL: this.isMobile,
+            antialias: !this.isMobile && this.game.viewport.pixelRatio < 2
         })
         this.renderer.setSize(this.game.viewport.width, this.game.viewport.height)
-        this.renderer.setPixelRatio(this.game.viewport.pixelRatio)
+        this.renderer.setPixelRatio(this.isMobile ? Math.min(this.game.viewport.pixelRatio, 1.25) : this.game.viewport.pixelRatio)
         this.renderer.sortObjects = false
 
         this.renderer.domElement.classList.add('experience')
-        this.renderer.shadowMap.enabled = true
+        this.renderer.shadowMap.enabled = !this.isMobile
         // this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
         this.renderer.setOpaqueSort((a, b) =>
         {
@@ -77,6 +77,11 @@ export class Rendering
 
     setPostprocessing()
     {
+        // On phones, render the scene directly. TSL bloom/DOF adds a large
+        // GPU cost and can fail on some mobile WebGL implementations.
+        if(this.isMobile)
+            return
+
         this.postProcessing = new THREE.RenderPipeline(this.renderer)
 
         const scenePass = pass(this.game.scene, this.game.view.camera)
@@ -169,13 +174,15 @@ export class Rendering
     resize()
     {
         this.renderer.setSize(this.game.viewport.width, this.game.viewport.height)
-        this.renderer.setPixelRatio(this.game.viewport.pixelRatio)
+        this.renderer.setPixelRatio(this.isMobile ? Math.min(this.game.viewport.pixelRatio, 1.25) : this.game.viewport.pixelRatio)
     }
 
     async render()
     {
-        // this.renderer.render(this.game.scene, this.game.view.camera)
-        this.postProcessing.render()
+        if(this.isMobile)
+            this.renderer.render(this.game.scene, this.game.view.camera)
+        else
+            this.postProcessing.render()
 
         if(this.stats)
             this.stats.update()
