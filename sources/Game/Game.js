@@ -64,7 +64,7 @@ export class Game
 
         Game.instance = this
 
-        this.init()
+        this.init().catch((error) => this.showStartupError(error))
     }
 
     async init()
@@ -213,6 +213,32 @@ export class Game
         {
             this.achievements.setProgress('debug', 1)
         }
+    }
+
+    showStartupError(error)
+    {
+        console.error('NEXUS HIRA startup failed:', error)
+        document.documentElement.classList.remove('is-started')
+
+        const message = document.createElement('div')
+        message.setAttribute('role', 'alert')
+        message.style.cssText = 'position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:#080812;color:#fff;font:14px/1.5 system-ui,sans-serif;text-align:center;'
+
+        const title = document.createElement('strong')
+        title.textContent = 'NEXUS HIRA could not finish loading'
+        title.style.cssText = 'font-size:20px;color:#ff7777;'
+
+        const detail = document.createElement('p')
+        detail.textContent = error?.message || String(error || 'Unknown startup error')
+        detail.style.cssText = 'max-width: min(90vw, 560px);overflow-wrap:anywhere;color:#ddd;'
+
+        const retry = document.createElement('button')
+        retry.textContent = 'Reload game'
+        retry.style.cssText = 'padding:12px 20px;border:0;border-radius:8px;background:#7657ff;color:white;font-weight:600;'
+        retry.addEventListener('click', () => location.reload())
+
+        message.append(title, detail, retry)
+        document.body.appendChild(message)
     }
 
     reset()
